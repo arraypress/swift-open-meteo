@@ -32,13 +32,13 @@ enum Endpoints {
         var items = [
             URLQueryItem(name: "latitude", value: String(point.latitude)),
             URLQueryItem(name: "longitude", value: String(point.longitude)),
-            URLQueryItem(name: "current", value: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,precipitation"),
-            URLQueryItem(name: "daily", value: "temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,weather_code,sunrise,sunset"),
+            URLQueryItem(name: "current", value: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,precipitation,wind_gusts_10m,uv_index,visibility,dew_point_2m,pressure_msl,cloud_cover"),
+            URLQueryItem(name: "daily", value: "temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,weather_code,sunrise,sunset,uv_index_max,wind_speed_10m_max,wind_gusts_10m_max,daylight_duration"),
             URLQueryItem(name: "forecast_days", value: String(max(1, min(16, options.days)))),
             URLQueryItem(name: "timezone", value: "auto"),
         ]
         if options.includeHourly {
-            items.append(URLQueryItem(name: "hourly", value: "temperature_2m,precipitation_probability,weather_code"))
+            items.append(URLQueryItem(name: "hourly", value: "temperature_2m,precipitation_probability,weather_code,precipitation,uv_index,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day"))
         }
         items.append(contentsOf: options.units.queryItems)
         components.queryItems = items

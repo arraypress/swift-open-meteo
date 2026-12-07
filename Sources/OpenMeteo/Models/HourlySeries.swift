@@ -24,10 +24,34 @@ public struct HourlySeries: Codable, Sendable {
     /// WMO code per hour.
     public let weatherCode: [Int?]?
 
+    /// Precipitation per hour.
+    public let precipitation: [Double?]?
+
+    /// UV index per hour.
+    public let uvIndex: [Double?]?
+
+    /// Wind speed at 10 m per hour.
+    public let windSpeed: [Double?]?
+
+    /// Wind direction at 10 m per hour, degrees.
+    public let windDirection: [Double?]?
+
+    /// Strongest gust at 10 m per hour.
+    public let windGusts: [Double?]?
+
+    /// Whether it is daylight in that hour.
+    public let isDay: [Int?]?
+
     enum CodingKeys: String, CodingKey {
         case time
         case temperature = "temperature_2m"
         case precipitationProbability = "precipitation_probability"
         case weatherCode = "weather_code"
+        case precipitation
+        case uvIndex = "uv_index"
+        case windSpeed = "wind_speed_10m"
+        case windDirection = "wind_direction_10m"
+        case windGusts = "wind_gusts_10m"
+        case isDay = "is_day"
     }
 }

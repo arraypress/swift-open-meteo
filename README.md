@@ -14,7 +14,7 @@ print(forecast.current?.temperature ?? 0, WeatherCode.describe(forecast.current?
 
 ## Features
 
-- 🌤 **Forecast** — current conditions, 1–16 days of dailies, hourly on request
+- 🌤 **Forecast** — current conditions (with gusts, UV, visibility, dew point, pressure, cloud), 1–16 days of dailies (with UV and gust maxima, daylight), hourly on request
 - 🫁 **Air quality** — PM2.5/PM10/O₃/NO₂ and **both** AQI scales, with band tables (`AQIBands`)
 - 📍 **Geocoding** — place name → coordinates, country, timezone, population
 - 📜 **History** — daily archive back to 1940

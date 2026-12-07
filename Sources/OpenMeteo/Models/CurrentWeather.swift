@@ -36,6 +36,24 @@ public struct CurrentWeather: Codable, Sendable {
     /// Wind direction at 10 m, degrees.
     public let windDirection: Double?
 
+    /// Strongest gust at 10 m in the preceding interval.
+    public let windGusts: Double?
+
+    /// UV index.
+    public let uvIndex: Double?
+
+    /// Visibility, in metres (feet with imperial units — read the units map).
+    public let visibility: Double?
+
+    /// Dew point at 2 m.
+    public let dewPoint: Double?
+
+    /// Air pressure reduced to mean sea level, hPa.
+    public let pressure: Double?
+
+    /// Cloud cover, percent.
+    public let cloudCover: Double?
+
     enum CodingKeys: String, CodingKey {
         case time
         case temperature = "temperature_2m"
@@ -45,5 +63,11 @@ public struct CurrentWeather: Codable, Sendable {
         case weatherCode = "weather_code"
         case windSpeed = "wind_speed_10m"
         case windDirection = "wind_direction_10m"
+        case windGusts = "wind_gusts_10m"
+        case uvIndex = "uv_index"
+        case visibility
+        case dewPoint = "dew_point_2m"
+        case pressure = "pressure_msl"
+        case cloudCover = "cloud_cover"
     }
 }

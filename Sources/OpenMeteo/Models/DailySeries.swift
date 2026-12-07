@@ -36,6 +36,18 @@ public struct DailySeries: Codable, Sendable {
     /// Local sunset stamps.
     public let sunset: [String]?
 
+    /// The day's highest UV index.
+    public let uvIndexMax: [Double?]?
+
+    /// The day's strongest sustained wind at 10 m.
+    public let windSpeedMax: [Double?]?
+
+    /// The day's strongest gust at 10 m.
+    public let windGustsMax: [Double?]?
+
+    /// Seconds between sunrise and sunset.
+    public let daylightDuration: [Double?]?
+
     enum CodingKeys: String, CodingKey {
         case time, sunrise, sunset
         case temperatureMax = "temperature_2m_max"
@@ -43,5 +55,9 @@ public struct DailySeries: Codable, Sendable {
         case precipitationProbabilityMax = "precipitation_probability_max"
         case precipitationSum = "precipitation_sum"
         case weatherCode = "weather_code"
+        case uvIndexMax = "uv_index_max"
+        case windSpeedMax = "wind_speed_10m_max"
+        case windGustsMax = "wind_gusts_10m_max"
+        case daylightDuration = "daylight_duration"
     }
 }

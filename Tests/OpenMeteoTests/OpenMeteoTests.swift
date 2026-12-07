@@ -39,6 +39,35 @@ final class OpenMeteoTests: XCTestCase {
         XCTAssertEqual(hourly.time.count, 7 * 24)
     }
 
+    /// The fields added in 1.1, as the live API sent them (Bangkok, 7 Dec 2026).
+    func testExtendedFieldsDecode() throws {
+        let json = #"""
+        {"timezone":"Asia/Bangkok",
+         "current":{"time":"2026-12-07T12:30","temperature_2m":32.8,"wind_gusts_10m":21.6,"uv_index":7.1,
+                    "visibility":5340.0,"dew_point_2m":22.1,"pressure_msl":1010.3,"cloud_cover":44},
+         "daily":{"time":["2026-12-07"],"uv_index_max":[7.05],"wind_speed_10m_max":[7.2],
+                  "wind_gusts_10m_max":[22.3],"daylight_duration":[40842.35]},
+         "hourly":{"time":["2026-12-07T12:00"],"precipitation":[0.1],"uv_index":[7.1],"wind_speed_10m":[6.0],
+                   "wind_direction_10m":[171],"wind_gusts_10m":[21.6],"is_day":[1]}}
+        """#
+        let forecast = try JSONDecoder().decode(Forecast.self, from: Data(json.utf8))
+        let current = try XCTUnwrap(forecast.current)
+        XCTAssertEqual(current.windGusts, 21.6)
+        XCTAssertEqual(current.uvIndex, 7.1)
+        XCTAssertEqual(current.visibility, 5340)
+        XCTAssertEqual(current.dewPoint, 22.1)
+        XCTAssertEqual(current.pressure, 1010.3)
+        XCTAssertEqual(current.cloudCover, 44)
+        let daily = try XCTUnwrap(forecast.daily)
+        XCTAssertEqual(daily.uvIndexMax?.first, 7.05)
+        XCTAssertEqual(daily.windGustsMax?.first, 22.3)
+        XCTAssertEqual(daily.daylightDuration?.first ?? 0, 40842.35, accuracy: 0.01)
+        let hourly = try XCTUnwrap(forecast.hourly)
+        XCTAssertEqual(hourly.uvIndex?.first, 7.1)
+        XCTAssertEqual(hourly.isDay?.first, 1)
+        XCTAssertEqual(hourly.windDirection?.first, 171)
+    }
+
     func testAirQualityFixtureDecodes() throws {
         let air = try JSONDecoder().decode(AirQuality.self, from: try fixture("air"))
         let current = try XCTUnwrap(air.current)
@@ -115,6 +144,8 @@ final class OpenMeteoTests: XCTestCase {
         let clamped = items(Endpoints.forecast(at: Coordinates(latitude: 1, longitude: 2), options: ForecastOptions(days: 99)))
         XCTAssertEqual(clamped["forecast_days"], "16")
         XCTAssertNil(clamped["hourly"])
+        XCTAssertTrue(clamped["current"]?.contains("wind_gusts_10m") == true)
+        XCTAssertTrue(clamped["daily"]?.contains("uv_index_max") == true)
         let imperial = items(Endpoints.forecast(at: Coordinates(latitude: 1, longitude: 2), options: ForecastOptions(days: 0, includeHourly: true, units: .imperial)))
         XCTAssertEqual(imperial["forecast_days"], "1")
         XCTAssertEqual(imperial["temperature_unit"], "fahrenheit")
