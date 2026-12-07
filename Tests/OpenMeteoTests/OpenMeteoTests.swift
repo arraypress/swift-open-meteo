@@ -61,7 +61,7 @@ final class OpenMeteoTests: XCTestCase {
         let daily = try XCTUnwrap(forecast.daily)
         XCTAssertEqual(daily.uvIndexMax?.first, 7.05)
         XCTAssertEqual(daily.windGustsMax?.first, 22.3)
-        XCTAssertEqual(daily.daylightDuration?.first ?? 0, 40842.35, accuracy: 0.01)
+        XCTAssertEqual((daily.daylightDuration?.first ?? nil) ?? 0, 40842.35, accuracy: 0.01)
         let hourly = try XCTUnwrap(forecast.hourly)
         XCTAssertEqual(hourly.uvIndex?.first, 7.1)
         XCTAssertEqual(hourly.isDay?.first, 1)
